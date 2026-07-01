@@ -1,0 +1,7 @@
+FROM ros:humble
+
+WORKDIR /ros2_ws
+
+RUN echo 'source /opt/ros/humble/setup.bash' >> /root/.bashrc
+
+CMD ["/bin/bash"]
