@@ -1,0 +1,12 @@
+# .dockerignore
+
+__pycache__/
+*.pyc
+.git/
+*.bag
+*.db3
+build/
+install/
+log/
+*.log
+.vscode/

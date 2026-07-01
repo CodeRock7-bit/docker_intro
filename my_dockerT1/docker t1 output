@@ -1,0 +1,39 @@
+daksh@daksh-IdeaPad-Slim-5-16IMH9:~/Desktop/my_docker$ ls
+dockerfile  robot_info.py
+daksh@daksh-IdeaPad-Slim-5-16IMH9:~/Desktop/my_docker$ docker build -t robot_info:1.0 .
+[+] Building 13.1s (8/8) FINISHED                                docker:default
+ => [internal] load build definition from dockerfile                       0.0s
+ => => transferring dockerfile: 128B                                       0.0s
+ => [internal] load metadata for docker.io/library/python:3.10-slim        2.9s
+ => [internal] load .dockerignore                                          0.0s
+ => => transferring context: 130B                                          0.0s
+ => [1/3] FROM docker.io/library/python:3.10-slim@sha256:5f9928ea39771e8  10.0s
+ => => resolve docker.io/library/python:3.10-slim@sha256:5f9928ea39771e8d  0.0s
+ => => sha256:45f9eb24ea676873533ee6f99f71066fd68d1719b427dca 254B / 254B  0.3s
+ => => sha256:e737dfad7625197cfb527045758452e364ec3da60 13.82MB / 13.82MB  4.1s
+ => => sha256:3b2876568ccf8422a3a4400c36c805333feb503711c 1.29MB / 1.29MB  4.2s
+ => => sha256:e95a6c7ea7d49b37920899b023ecd0e32796c976c 29.79MB / 29.79MB  9.2s
+ => => extracting sha256:e95a6c7ea7d49b37920899b023ecd0e32796c976c1748491  0.4s
+ => => extracting sha256:3b2876568ccf8422a3a4400c36c805333feb503711c9d448  0.1s
+ => => extracting sha256:e737dfad7625197cfb527045758452e364ec3da603df19d7  0.3s
+ => => extracting sha256:45f9eb24ea676873533ee6f99f71066fd68d1719b427dca5  0.0s
+ => [internal] load build context                                          0.0s
+ => => transferring context: 363B                                          0.0s
+ => [2/3] WORKDIR /app                                                     0.1s
+ => [3/3] COPY robot_info.py .                                             0.0s
+ => exporting to image                                                     0.1s
+ => => exporting layers                                                    0.0s
+ => => exporting manifest sha256:b3e9981965168f37b3d55eb4976adc7f72c82e98  0.0s
+ => => exporting config sha256:19bf41bff6e54ae2e5e13d6b8adf51e3d78e9f4ac6  0.0s
+ => => exporting attestation manifest sha256:8ab20beb7b31749e14548a8e0141  0.0s
+ => => exporting manifest list sha256:ef824dfd4081bfbd7f74c25ea83270ffc8c  0.0s
+ => => naming to docker.io/library/robot_info:1.0                          0.0s
+ => => unpacking to docker.io/library/robot_info:1.0                       0.0s
+daksh@daksh-IdeaPad-Slim-5-16IMH9:~/Desktop/my_docker$ docker run --rm robot_info:1.0
+=== Robot Environment Info ===
+Hostname    : 788f4916113f
+OS          : Linux 6.8.0-124-generic
+Python      : 3.10.20
+Time        : 2026-07-01 10:07:42.036093
+Running inside Docker!
+
