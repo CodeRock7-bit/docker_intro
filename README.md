@@ -1,22 +1,45 @@
-my_dockerT1 : 
-            1) Put all the files in the same folder.
-            2) Build the image: docker build -t robot_info:1.0 .
-            3) Run it -->  docker run --rm robot_info:1.0
-            4) It will generate the output.
 
-my_dockerT2:
-            1) Put the logger, sensor and the yaml file in the same folder.
-            2) Run it --> docker compose up
-            3) Terminal will give the output endlessly.
-            4) To stop the process press Ctrl+c.
+## Task 1: Single Image Build & Run (`my_dockerT1`)
 
-my_dockerT3:
-            1) Pull the official ros:humble image.
-            2) Start a container with --network host.
-            3) Inside: source ROS 2, then run ros2 run demo_nodes_cpp talker in one terminal.
-            4) Open a second container with the same settings and run ros2 run demo_nodes_py listener.
+### Steps to Run:
+1. Put all the project files into the same folder.
+2. Open your terminal in that folder and **build the image**:
+   docker build -t robot_info:1.0 .
+3. **Run the container** (the `--rm` flag ensures it cleans up after itself):
+   docker run --rm robot_info:1.0
+4. The terminal will generate and display the output.
 
-          NOTE: We need to install the demo_nodes everytime we run the containers. 
-                On my device I faced issues regarding the --localhost.
+---
 
-                So, I created a dockerfile to generate the two containers with the demo_nodes installed and a different local comm. to bypass the localhost problem.
+## Task 2: Multi-Container Orchestration (`my_dockerT2`)
+**Goal:** Spin up a continuous logging and sensor environment using Docker Compose.
+
+### Steps to Run:
+1. Ensure the `logger`, `sensor`, and your `docker-compose.yml` file are all in the same folder.
+2. **Launch the environment**:
+   docker compose up
+3. The terminal will stream the output continuously.
+4. To stop the process, press **`Ctrl + C`**.
+
+---
+
+## Task 3: ROS 2 Humble Communication (`my_dockerT3`)
+**Goal:** Establish local communication between ROS 2 Talker and Listener nodes across separate containers.
+
+### The Standard Approach (Manual)
+1. Pull the official ROS 2 image:
+   docker pull ros:humble
+2. Start the **Talker** container using the host network, source ROS 2, and run the C++ talker:
+   docker run -it --network host ros:humble
+   # Inside container:
+   source /opt/ros/humble/setup.bash
+   ros2 run demo_nodes_cpp talker
+3. Open a second terminal and start the **Listener** container with the same settings:
+   docker run -it --network host ros:humble
+   # Inside container:
+   source /opt/ros/humble/setup.bash
+   ros2 run demo_nodes_py listener
+
+### Optimization Note & Fixes
+* **The Problem:** The standard approach requires reinstalling `demo_nodes` every single time the container runs. Furthermore, host devices frequently run into networking issues regarding `--localhost`.
+* **Our Solution:** We created a custom `Dockerfile` that bakes the `demo_nodes` directly into the image. It also configures a modified local communication setup to completely bypass the localhost problem.
