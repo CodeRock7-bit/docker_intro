@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  sensor:
+    build: ./sensor  
+    container_name: sensor_node
+    volumes:
+      - shared_sensor_data:/data
+
+  logger:
+    build: ./logger  
+    container_name: logger_node
+    volumes:
+      - shared_sensor_data:/data
+    depends_on:
+      - sensor
+
+volumes:
+  shared_sensor_data:
